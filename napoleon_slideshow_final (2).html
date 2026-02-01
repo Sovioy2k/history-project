@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Napolean Bonaparte - Jefferson Era</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;400;600&family=Cinzel:wght@600;800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #171a21;
+      --accent: #c49b3f;
+      --text: #eaeaf0;
+      --muted: #a9abb3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1e2240, #0b0d14);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .slideshow {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 4rem 6rem;
+      opacity: 0;
+      transform: translateX(60px) scale(0.98);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 4rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #f5d88c, #c49b3f, #f5d88c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titleGlow 2s ease forwards;
+      margin: 0;
+    }
+
+    @keyframes titleGlow {
+      from { opacity: 0; letter-spacing: 10px; }
+      to { opacity: 1; letter-spacing: 3px; }
+    }
+
+    h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2.7rem;
+      color: var(--accent);
+      text-shadow: 0 0 12px rgba(196,155,63,0.35);
+      margin: 0 0 1.5rem 0;
+    }
+
+    .card {
+      background: linear-gradient(160deg, rgba(36,41,70,0.95), rgba(16,18,28,0.95));
+      border-radius: 22px;
+      padding: 2.2rem 2.8rem;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+      border: 1px solid rgba(196,155,63,0.25);
+      backdrop-filter: blur(10px);
+      animation: fadeUp 1s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card p {
+      line-height: 1.8;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0.5rem 0 1rem 0;
+      text-align: center;
+    }
+
+    .visual-container {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      justify-content: center;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    /* Portrait Frame Styling */
+    .portrait-frame {
+      border-radius: 20px;
+      padding: 15px;
+      background: linear-gradient(135deg, #c49b3f, #8a7030);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      position: relative;
+      animation: portraitGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes portraitGlow {
+      0%, 100% { box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+      50% { box-shadow: 0 20px 60px rgba(196,155,63,0.4); }
+    }
+
+    .portrait {
+      border-radius: 12px;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #2a2f55;
+    }
+
+    .portrait-large {
+      width: 400px;
+      height: 500px;
+    }
+
+    .portrait-medium {
+      width: 350px;
+      height: 400px;
+    }
+
+    .portrait-small {
+      width: 300px;
+      height: 350px;
+    }
+
+    .portrait-wide {
+      width: 500px;
+      height: 350px;
+    }
+
+    .dual-portrait {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      align-items: center;
+      margin: 1.5rem 0;
+    }
+
+    /* Map styling */
+    .map-container {
+      width: 500px;
+      height: 300px;
+      border-radius: 20px;
+      padding: 15px;
+      background: linear-gradient(135deg, #c49b3f, #8a7030);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+
+    .map-image-wrapper {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background: #2a2f55;
+    }
+
+    .map-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .map-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(196,155,63,0.1), transparent);
+      pointer-events: none;
+    }
+
+    .map-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Libre Baskerville', serif;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      background: rgba(11,13,20,0.9);
+      padding: 0.7rem;
+      backdrop-filter: blur(5px);
+    }
+
+    /* Quote styling */
+    .quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--accent);
+      padding: 1.5rem 2rem;
+      border-left: 4px solid var(--accent);
+      margin: 1.5rem 0;
+      background: rgba(196,155,63,0.05);
+      border-radius: 0 12px 12px 0;
+      position: relative;
+    }
+
+    .quote::before {
+      content: '"';
+      font-size: 4rem;
+      position: absolute;
+      left: 10px;
+      top: -10px;
+      opacity: 0.3;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Timeline Visual */
+    .timeline {
+      width: 100%;
+      height: 200px;
+      position: relative;
+      margin: 2rem 0;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 100px;
+      left: 10%;
+      right: 10%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .timeline-event {
+      position: absolute;
+      top: 80px;
+      width: 120px;
+      text-align: center;
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      box-shadow: 0 0 15px rgba(196,155,63,0.8);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .timeline-event:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .timeline-event:nth-child(2) { left: 35%; animation-delay: 0.3s; }
+    .timeline-event:nth-child(3) { left: 60%; animation-delay: 0.6s; }
+
+    .timeline-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .timeline-year {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Navigation */
+    .nav {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      display: flex;
+      gap: 1rem;
+      z-index: 10;
+    }
+
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.7rem 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    button:hover {
+      background: var(--accent);
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(196,155,63,0.4);
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .slide-counter {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Works Cited Styling */
+    .citation {
+      font-size: 1rem;
+      line-height: 2;
+      color: var(--text);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(196,155,63,0.1);
+    }
+
+    .citation:last-child {
+      border-bottom: none;
+    }
+
+    .content-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 1200px) {
+      .content-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(196,155,63,0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 50px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="slideshow">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide active">
+      <h1>Napolean Bonaparte</h1>
+      <h2>Power, Ambition, and the Lousiana Purchase</h2>
+      <div class="visual-container">
+        <div class="portrait-frame portrait-large">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIKKv1bA_UKWhZHwkrE-PQ8kpVej6QU25HnGyml0Hm5k2fSyVajjujIYK0Pqm8xGH7G8t2fEurytsNBxswTh6GC2YUd2ZnUPQgZDitBQ&s=10" 
+               alt="Napoleon Bonaparte Portrait" 
+               class="portrait"
+               crossorigin="anonymous"
+               onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22%3E%3Crect width=%22400%22 height=%22500%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2224%22 fill=%22%23c49b3f%22%3ENapoleon Bonaparte%3C/text%3E%3C/svg%3E';">
+        </div>
+      </div>
+      <div class="caption">Emperor Napolean I of France</div>
+      <div class="footer">Jaxon Padovich | C</div>
+    </section>
+
+    <!-- Slide 2: Background -->
+    <section class="slide">
+      <div class="card">
+        <h2>Background Information</h2>
+        <div class="content-split">
+          <div>
+            <div class="timeline">
+              <div class="timeline-line"></div>
+              <div class="timeline-event">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1769</div>
+                <div class="timeline-label">Born in Corsica</div>
+              </div>
+              <div class="timeline-event">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1799</div>
+                <div class="timeline-label">Seized Power</div>
+              </div>
+              <div class="timeline-event">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1804</div>
+                <div class="timeline-label">Emperor</div>
+              </div>
+            </div>
+            <p>In 1769 on the Mediterranean island of Corsica, Napolean Bonaparte was born into new territory after France's takeover of Corsica shortly before his birth. Napolean excelled at developing strategies to win battles and leading troops while serving in the French army during the Revolution, as well as being confident and disciplined, which led to his rapid advancement through the ranks of the French military; by 1804, he had become so powerful that he coronated himself as Emperor of France.</p>
+          </div>
+          <div class="portrait-frame portrait-small">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDmv4tZFmCGSEN9jqAfvTR0zerjDzLW6C_Dg&s" 
+                 alt="Napoleon Crossing the Alps" 
+                 class="portrait"
+                 crossorigin="anonymous"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22350%22%3E%3Crect width=%22300%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2218%22 fill=%22%23c49b3f%22%3ENapoleon%3C/text%3E%3C/svg%3E';">
+          </div>
+        </div>
+        <div class="caption">Napolean's rise to power transformed France and Europe</div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Connection to Jefferson -->
+    <section class="slide">
+      <div class="card">
+        <h2>Connection to Jefferson</h2>
+        <div class="visual-container" style="flex-wrap: wrap;">
+          <div class="dual-portrait">
+            <div class="portrait-frame portrait-small">
+              <img src="https://www.timeforkids.com/wp-content/uploads/2018/05/edit-625141354.jpg" 
+                   alt="Thomas Jefferson Portrait" 
+                   class="portrait"
+                   crossorigin="anonymous"
+                   onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22350%22%3E%3Crect width=%22300%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2218%22 fill=%22%23c49b3f%22%3EThomas Jefferson%3C/text%3E%3C/svg%3E';">
+            </div>
+            <div class="map-container">
+              <div class="map-image-wrapper">
+                <img src="https://tile.loc.gov/image-services/iiif/service:gmd:gmd370m:g3701m:g3701sm:gct00482:cs000021/full/pct:12.5/0/default.jpg" 
+                     alt="Louisiana Purchase Map" 
+                     class="map-image"
+                     crossorigin="anonymous"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22300%22%3E%3Crect width=%22500%22 height=%22300%22 fill=%22%232a2f55%22/%3E%3Cpath d=%22M150,100 Q200,80 250,100 T350,100 L340,200 Q290,210 240,200 T150,180 Z%22 fill=%22%23c49b3f%22 opacity=%220.7%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Libre Baskerville,serif%22 font-size=%2220%22 fill=%22%23c49b3f%22%3ELouisiana Territory%3C/text%3E%3C/svg%3E';">
+                <div class="map-overlay"></div>
+                <div class="map-label">Lousiana Territory (1803)</div>
+              </div>
+            </div>
+          </div>
+          <div class="dual-portrait" style="margin-top: 1.5rem;">
+            <div class="portrait-frame portrait-small">
+              <img src="https://history.army.mil/portals/143/Images/Research/By%20Conflict%20and%20Time%20Period/ene.jpg?ver=hTqxL-qMQUybhckkumIF3A%3D%3D" 
+                   alt="American Revolutionary Soldiers" 
+                   class="portrait"
+                   crossorigin="anonymous"
+                   onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22350%22%3E%3Crect width=%22300%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2216%22 fill=%22%23c49b3f%22%3EAmerican Military%3C/text%3E%3C/svg%3E';">
+            </div>
+            <div class="portrait-frame portrait-small">
+              <img src="https://history.army.mil/portals/143/Images/Research/By%20Conflict%20and%20Time%20Period/ene.jpg?ver=hTqxL-qMQUybhckkumIF3A%3D%3D" 
+                   alt="American Military Era" 
+                   class="portrait"
+                   crossorigin="anonymous"
+                   onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22350%22%3E%3Crect width=%22300%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2216%22 fill=%22%23c49b3f%22%3EEarly American Military%3C/text%3E%3C/svg%3E';">
+            </div>
+          </div>
+        </div>
+        <div class="caption">Thomas Jefferson, Lousiana Territory map and American military forces of the era</div>
+        <p>Napoleon need money really badly because he was fighting wars in Europe, especially against Great Britain. So in 1803, he decided to sell the Lousiana Territory to the United States. President Thomas Jefferson knew this was a huge deal for America. The purchase protected trade on the Mississippi River, made the country twice as big, and got rid of European countries being right next to American borders. It was one of the most important land deals in history.</p>
+      </div>
+    </section>
+
+    <!-- Slide 4: Accomplishment 1 -->
+    <section class="slide">
+      <div class="card">
+        <h2>Military Genius</h2>
+        <div class="visual-container">
+          <div class="portrait-frame portrait-wide">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO2mErrbCzKRBmmDyf2Q8i-kv1Zudi5PrNRg&s" 
+                 alt="Historical Battle Scene" 
+                 class="portrait"
+                 crossorigin="anonymous"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22350%22%3E%3Crect width=%22500%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2222%22 fill=%22%23c49b3f%22%3EBattle of Austerlitz%3C/text%3E%3C/svg%3E';">
+          </div>
+          <div class="portrait-frame portrait-wide">
+            <img src="https://c02.purpledshub.com/uploads/sites/52/2023/10/Napoleonic-Wars.jpg" 
+                 alt="Napoleonic Era Warfare" 
+                 class="portrait"
+                 crossorigin="anonymous"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22350%22%3E%3Crect width=%22500%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2220%22 fill=%22%23c49b3f%22%3ENapoleonic Warfare%3C/text%3E%3C/svg%3E';">
+          </div>
+        </div>
+        <div class="caption">Historical battle scenes from the Napoleonic Wars era</div>
+        <p>Napolean completely changed how armies fought wars. Instead of slow, traditional battle formations, he focused on moving troops quickly and being flexible. He would split up enemy armies and attack there weak spots, which let him beat armies bigger than his. France ended up controlling most of Europe because of his strategies. Even today, military schools still study Napolean,s tactics because they were so effective and smart.</p>
+      </div>
+    </section>
+
+    <!-- Slide 5: Accomplishment 2 -->
+    <section class="slide">
+      <div class="card">
+        <h2>Napoleanic Code</h2>
+        <div class="visual-container">
+          <div class="portrait-frame portrait-medium">
+            <img src="https://s3.amazonaws.com/libapps/accounts/21426/images/page2.jpg" 
+                 alt="Legal Documents" 
+                 class="portrait"
+                 crossorigin="anonymous"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22350%22 height=%22400%22%3E%3Crect width=%22350%22 height=%22400%22 fill=%22%232a2f55%22/%3E%3Crect x=%2275%22 y=%22100%22 width=%22200%22 height=%22250%22 fill=%22%23c49b3f%22 rx=%228%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2218%22 fill=%22%230b0d14%22%3ECODE%3C/text%3E%3Ctext x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2218%22 fill=%22%230b0d14%22%3ENAP
+OLÉON%3C/text%3E%3C/svg%3E';">
+          </div>
+        </div>
+        <div class="caption">A unified legal system that influenced law worldwide</div>
+        <p>The Napoleonic Code was essentially an entire reorganization of the legal system of France, and it provided a clear understanding of the property and equality rights of men under this new charter. However, women did not have as many rights, and this created some controversy. Ultimately, it helped eliminate feudalism, while creating rational and clearly defined laws. Many European nations, and some countries in North America modeled their legal systems on the Napoleonic Code because it is so well-organized.</p>
+      </div>
+    </section>
+
+    <!-- Slide 6: Accomplishment 3 -->
+    <section class="slide">
+      <div class="card">
+        <h2>European Influence</h2>
+        <div class="visual-container">
+          <div class="portrait-frame portrait-wide">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f5/Europe_1812_map_en.png" 
+                 alt="Grand Palace" 
+                 class="portrait"
+                 crossorigin="anonymous"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22350%22%3E%3Crect width=%22500%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2222%22 fill=%22%23c49b3f%22%3EFrench Empire%3C/text%3E%3C/svg%3E';">
+          </div>
+          <div class="portrait-frame portrait-wide">
+            <img src="https://images.ohmyhosting.se/k_Jeq8TRIfLSByMZjaaI3Yrm-zU=/fit-in/2400x1500/smart/filters:quality(85)/https%3A%2F%2Fengelsbergideas.com%2Fwp-content%2Fuploads%2F2022%2F08%2FMy-Post-2-3.jpeg" 
+                 alt="European Warfare" 
+                 class="portrait"
+                 crossorigin="anonymous"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22350%22%3E%3Crect width=%22500%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2220%22 fill=%22%23c49b3f%22%3ENapoleonic Wars%3C/text%3E%3C/svg%3E';">
+          </div>
+        </div>
+        <div class="caption">The French Empire and the Napoleonic Wars that reshaped Europe</div>
+        <p>Napoleon took over many nations in Europe, which caused him to redesign how each territory was governed. After he would take control of the territory, the citizens had a sense of pride for their country and an even larger sense of national pride. In addition, he removed the kings and queens who had ruled these countries for hundreds of years from power. Even after he had been defeated by other nations, the changes he had made in the governance of these countries remained intact, and gave a large number of citizens the inspiration to begin to revolt against their leaders and fight for independence.</p>
+      </div>
+    </section>
+
+    <!-- Slide 7: Quotes -->
+    <section class="slide">
+      <div class="card">
+        <h2>Notable Quotes</h2>
+        <div class="visual-container">
+          <div class="portrait-frame portrait-small">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTDrHPnPGuOk0v69zLJK8h9YpptHtpqHN4ng&s" 
+                 alt="Napoleon Portrait" 
+                 class="portrait"
+                 crossorigin="anonymous"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22350%22%3E%3Crect width=%22300%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2218%22 fill=%22%23c49b3f%22%3ENapoleon%3C/text%3E%3C/svg%3E';">
+          </div>
+        </div>
+        <p class="quote">A soldier will fight long and hard for a bit of colored ribbon.</p>
+        <p class="quote">Impossible is a word to be found only in the dictionary of fools.</p>
+      </div>
+    </section>
+
+    <!-- Slide 8: Conclusion -->
+    <section class="slide">
+      <div class="card">
+        <h2>Why Napolean Matters</h2>
+        <div class="visual-container">
+          <div class="portrait-frame portrait-medium">
+            <img src="data:image/jpeg;base64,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" 
+                 alt="Napoleon at Work" 
+                 class="portrait"
+                 crossorigin="anonymous"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22350%22 height=%22400%22%3E%3Crect width=%22350%22 height=%22400%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2220%22 fill=%22%23c49b3f%22%3ENapoleon Bonaparte%3C/text%3E%3C/svg%3E';">
+          </div>
+        </div>
+        <p>The Louisiana Purchase was directly impacted by Napoleon, so he played an important part in America developing and sustaining itself through growth. This growth created a free market conducive to the growth of the U.S. economy as well. Napoleon influenced many other countries' laws via his new legal codes, his military tactics and strategy are still taught today, and he changed how power is spread among political figures and the government in many nations worldwide.</p>
+      </div>
+    </section>
+
+    <!-- Slide 9: Takeaway -->
+    <section class="slide">
+      <div class="card">
+        <h2>Takeaway</h2>
+        <div class="visual-container">
+          <div class="map-container">
+            <div class="map-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&h=600&fit=crop" 
+                   alt="US Territory Map" 
+                   class="map-image"
+                   crossorigin="anonymous"
+                   onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22300%22%3E%3Crect width=%22500%22 height=%22300%22 fill=%22%232a2f55%22/%3E%3Cpath d=%22M150,100 Q200,80 250,100 T350,100 L340,200 Q290,210 240,200 T150,180 Z%22 fill=%22%23c49b3f%22 opacity=%220.7%22/%3E%3Ctext x=%2250%25%22 y=%2230%25%22 text-anchor=%22middle%22 font-family=%22Libre Baskerville,serif%22 font-size=%2218%22 fill=%22%23c49b3f%22%3EUnited States Expansion%3C/text%3E%3C/svg%3E';">
+              <div class="map-overlay"></div>
+              <div class="map-label">Impact on American Expansion</div>
+            </div>
+          </div>
+          <div class="portrait-frame portrait-small">
+            <img src="https://images.unsplash.com/photo-1569098644584-210bcd375b59?w=600&h=700&fit=crop" 
+                 alt="American Flag Historical" 
+                 class="portrait"
+                 crossorigin="anonymous"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22350%22%3E%3Crect width=%22300%22 height=%22350%22 fill=%22%232a2f55%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cinzel,serif%22 font-size=%2218%22 fill=%22%23c49b3f%22%3EAmerican Expansion%3C/text%3E%3C/svg%3E';">
+          </div>
+        </div>
+        <p>The research carried out on Napoleon Bonaparte has also helped me to realize how events occurring in Europe during the Presidency of Thomas Jefferson were impactful upon America as well. Napoleon is one of the most interesting historical figures and if it were not for the decisions he made, humanity would be greatly different than it is today. I find it astonishing how one person's decision can change the entire course of the world so dramatically.</p>
+      </div>
+    </section>
+
+    <!-- Slide 10: Works Cited -->
+    <section class="slide">
+      <div class="card">
+        <h2>Works Cited</h2>
+        <div class="citation">Britannica, T. Editors. "Napoleon I." <em>Encyclopedia Britannica</em>.</div>
+        <div class="citation">McLynn, Frank. <em>Napoleon: A Biography.</em> Penguin Books.</div>
+        <div class="citation">History.com Editors. "Napoleon Bonaparte." <em>History.com</em>.</div>
+        <div class="citation">Historical images from public domain sources.</div>
+      </div>
+    </section>
+
+    <div class="nav">
+      <button onclick="prevSlide()">◀ Back</button>
+      <button onclick="nextSlide()">Next ▶</button>
+    </div>
+    
+    <div class="slide-counter">
+      <span id="current">1</span> / <span id="total">10</span>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let index = 0;
+
+    function showSlide(i) {
+      slides.forEach(s => s.classList.remove('active'));
+      slides[i].classList.add('active');
+      document.getElementById('current').textContent = i + 1;
+    }
+
+    function nextSlide() {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    function prevSlide() {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    document.getElementById('total').textContent = slides.length;
+
+    // Animated background
+    let offset = 0;
+    setInterval(() => {
+      offset = (offset + 0.3) % 360;
+      document.body.style.background = `radial-gradient(circle at ${50 + Math.sin(offset/30)*10}% ${20 + Math.cos(offset/30)*10}%, #2a2f55, #0b0d14)`;
+    }, 60);
+
+    // Preload images
+    window.addEventListener('load', () => {
+      const images = document.querySelectorAll('img');
+      images.forEach(img => {
+        if (!img.complete) {
+          img.style.opacity = '0';
+          img.addEventListener('load', () => {
+            img.style.transition = 'opacity 0.5s';
+            img.style.opacity = '1';
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
